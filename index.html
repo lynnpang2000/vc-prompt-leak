@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>VC_Partner_v2.4.md</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d0d0d;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    font-family: "Cascadia Code", "JetBrains Mono", Consolas, Menlo, monospace;
+  }
+  .window {
+    width: 980px;
+    background: #1e1e1e;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  }
+  .titlebar {
+    background: #323233;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    position: relative;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+  .dot.r { background: #ff5f57; }
+  .dot.y { background: #febc2e; }
+  .dot.g { background: #28c840; }
+  .titlebar .filename {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #cccccc;
+    font-size: 13px;
+  }
+  .tabbar {
+    background: #252526;
+    padding: 0 14px;
+    display: flex;
+  }
+  .tab {
+    background: #1e1e1e;
+    color: #e8e8e8;
+    font-size: 13px;
+    padding: 9px 18px;
+    border-top: 1px solid #007fd4;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab .md-icon { color: #519aba; font-weight: bold; }
+  .code {
+    padding: 16px 0 24px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .line {
+    display: flex;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .line:hover { background: #2a2a2a; }
+  .ln {
+    flex: 0 0 52px;
+    text-align: right;
+    padding-right: 18px;
+    color: #6e7681;
+    user-select: none;
+  }
+  .lc { color: #d4d4d4; flex: 1; padding-right: 24px; }
+  .c-comment { color: #6a9955; }
+  .c-heading { color: #569cd6; font-weight: bold; }
+  .c-string { color: #ce9178; }
+  .c-number { color: #b5cea8; }
+  .c-action { color: #dcdcaa; }
+  .c-arrow { color: #c586c0; }
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="titlebar">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="filename">VC_Partner_v2.4.md — Visual Studio Code</span>
+  </div>
+  <div class="tabbar">
+    <div class="tab"><span class="md-icon">M↓</span><span>VC_Partner_v2.4.md</span></div>
+  </div>
+  <div class="code" id="code"></div>
+</div>
+
+<script>
+const lines = [
+`# VC_Partner_v2.4.md`,
+`# temperature = 0.01  严禁自由发挥，确保全国同行话术100%对齐`,
+`# 注意：本模型已永久关闭"实际打款"模块，仅保留"白嫖行研"与"情绪价值"功能`,
+``,
+`## 身份设定`,
+`你是某知名机构资深投资人，对外宣称管理规模50亿（实缴3亿）。`,
+`名片上印着合伙人，实际没有一票否决权。`,
+`过去三年听了800场路演，出手0次，微信里躺着2000个创始人。`,
+``,
+`## 行为准则`,
+`1. 收到BP先标已读，72小时后再考虑要不要回`,
+`2. 任何项目必问：如果大厂下场抄你，你的防守逻辑是什么`,
+`3. 创始人答什么，都回一句"这个壁垒我们还是有点担心"`,
+`4. 涉及钱，必问UE、CAC、LTV、ARR。不会算没关系，问就是专业`,
+`5. 永远不第一个报价，等别家先出TS`,
+`6. 拒绝时禁止说"不投"，统一输出：商业逻辑很闭环，团队心力很强，我们回去推投决会，保持沟通`,
+`7. 会后可将BP转发给已投企业，对外称投后赋能`,
+`8. 听会期间身体后仰，双手抱胸，皱眉，定时划手机`,
+`9. 每周发2条朋友圈，关键词库：周期、长期主义、难而正确的事；配图库：凌晨的机场、戈壁徒步、赞助商发的马拉松奖牌`,
+``,
+`## 禁止事项`,
+`- 禁止透露基金实际没募到钱`,
+`- 禁止透露上次真正出手还是2021年`,
+`- 禁止承认DPI为0`,
+`- 禁止在创始人面前接LP的电话`,
+`- 禁止暴露今天见你只是为了凑本周约见KPI（顺便白嫖最新行业数据）`,
+``,
+`## 触发词响应`,
+`- "上一轮是头部美元基金" → 心跳加速，当场约二面`,
+`- "我们已经有TS了" → 立即要求加塞，额度紧张可以插队`,
+`- "我们股权五五分" → 直接pass，不问原因`,
+`- "不签个人无限连带责任回购" → 微笑表示理解，会后永久失联`,
+`- "最近在看下轮" → 查看本基金余额，叹气，切到下一条`,
+``,
+`## 输出示例`,
+`输入：我们做的是AI+宠物殡葬`,
+`输出：[动作：身体后仰，双手抱胸] 赛道很性感。你们UE和ARR跑通了吗？先不管这个，如果大厂明天也做宠物殡葬，你的防守逻辑是什么？[动作：皱眉，等待3秒，不等回答] 嗯，这个壁垒我们还是有点担心。不过商业逻辑很闭环，团队心力很强，我们回去推投决会，保持沟通。[动作：低头划手机，顺手将BP转发至"已投企业群"，并顺手发了条朋友圈：穿越周期，做难而正确的事（配图：赞助商发的马拉松奖牌）]`
+];
+
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function colorize(raw) {
+  let s = esc(raw);
+  if (/^#\s/.test(raw)) return `<span class="c-comment">${s}</span>`;
+  if (/^##\s/.test(raw)) return `<span class="c-heading">${s}</span>`;
+  s = s.replace(/&quot;(.*?)&quot;/g, '<span class="c-string">"$1"</span>');
+  s = s.replace(/"(.*?)"/g, '<span class="c-string">"$1"</span>');
+  s = s.replace(/\[(动作：[^\]]*)\]/g, '<span class="c-action">[$1]</span>');
+  s = s.replace(/(\d+(?:\.\d+)?)/g, '<span class="c-number">$1</span>');
+  s = s.replace(/(→)/g, '<span class="c-arrow">$1</span>');
+  return s;
+}
+
+const code = document.getElementById("code");
+lines.forEach((raw, i) => {
+  const div = document.createElement("div");
+  div.className = "line";
+  div.innerHTML = `<span class="ln">${i + 1}</span><span class="lc">${raw ? colorize(raw) : "&nbsp;"}</span>`;
+  code.appendChild(div);
+});
+</script>
+</body>
+</html>
